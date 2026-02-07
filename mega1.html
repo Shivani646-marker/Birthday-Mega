@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday Mega Shree</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      background: linear-gradient(135deg, #22043d, #3d0313, #ff758f);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 40px;
+      border-radius: 24px;
+      text-align: center;
+      width: 90%;
+      max-width: 430px;
+      box-shadow: 0 25px 45px rgba(0,0,0,0.25);
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    h1 { color: #b87f8f; margin-bottom: 8px; }
+    h2 { color: #9468c0; margin-bottom: 18px; font-weight: 500; }
+
+    p {
+      color: #333;
+      margin-bottom: 20px;
+      line-height: 1.7;
+      font-size: 15px;
+    }
+
+    button {
+      background: linear-gradient(45deg, #c9184a, #ff4d6d);
+      border: none;
+      padding: 12px 26px;
+      color: white;
+      font-size: 15px;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 12px 22px rgba(201, 24, 74, 0.4);
+    }
+
+    button:hover { transform: scale(1.08); }
+
+    .surprise { display: none; }
+
+    /* Secret Page */
+    .secret {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #590d22, #9d4edd, #ff4d6d);
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 40px;
+      color: white;
+    }
+
+    /* Cake */
+    .cake {
+      margin: 30px auto 10px;
+      width: 200px;
+      position: relative;
+    }
+
+    .layer {
+      height: 40px;
+      border-radius: 10px;
+      margin-bottom: 6px;
+    }
+
+    .layer.top { background: #ffd6e0; }
+    .layer.middle { background: #ff8fab; }
+    .layer.bottom { background: #ff4d6d; }
+
+    .candles {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      position: absolute;
+      top: -30px;
+      left: 0;
+      right: 0;
+    }
+
+    .candle {
+      width: 6px;
+      height: 20px;
+      background: white;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .flame {
+      width: 8px;
+      height: 8px;
+      background: gold;
+      border-radius: 50%;
+      position: absolute;
+      top: -10px;
+      left: -1px;
+      animation: flicker 0.8s infinite;
+    }
+
+    @keyframes flicker {
+      0%,100% { transform: scale(1); }
+      50% { transform: scale(0.7); }
+    }
+
+    /* Knife */
+    .knife {
+      margin: 15px auto;
+      width: 120px;
+      height: 6px;
+      background: #ddd;
+      border-radius: 3px;
+      position: relative;
+      display: none;
+      cursor: pointer;
+    }
+
+    .knife::after {
+      content: "";
+      position: absolute;
+      right: -18px;
+      top: -6px;
+      width: 18px;
+      height: 18px;
+      background: #c9184a;
+      border-radius: 50%;
+    }
+    .slice {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  width: 4px;
+  height: 130px;
+  background: white;
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.cake.cut .slice {
+  opacity: 1;
+}
+
+.knife {
+  text-align: center;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+
+    .cut-line {
+      width: 0;
+      height: 4px;
+      background: white;
+      margin: 10px auto;
+      transition: width 0.6s ease;
+    }
+
+    .message {
+      display: none;
+      margin-top: 12px;
+      font-weight: 500;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card" id="mainCard">
+    <h1>Happy Birthday</h1>
+    <h2>Mega Shree</h2>
+
+    <p>
+      Born in 2009, you may look grown-up to all people around you but not to me....
+      you are always gonna be my little sister forever ....
+      Today is about celebrating you — just the way you are..
+    </p>
+
+    <button onclick="showSurprise()">Open Surprise</button>
+
+    <div class="surprise" id="surpriseText">
+      <p>
+        You bring energy and positivity wherever you go.
+        Stay bold. Stay kind. Stay you.
+      </p>
+      <button onclick="openSecret()">One more thing</button>
+    </div>
+  </div>
+
+  <!-- Secret Page -->
+  <div class="secret" id="secretPage">
+    <div>
+      <h1>Celebrate You</h1>
+      <p>
+        No matter how much you grow, you’ll always be someone
+        I’m proud of.  
+        Thank you so much for being in my life....TRUST ME WITHOUT YOU I'M NOTHONG !!!!!!
+        Keep smiling, keep believing in yourself,
+        and remember you’re deeply loved — today and always.
+        This moment is just for you.  
+        Blow the candles, make a wish, and cut the cake.
+      </p>
+
+      <div class="cake" id="cake">
+  <div class="candles">
+    <div class="candle" onclick="blow(this)"><div class="flame"></div></div>
+    <div class="candle" onclick="blow(this)"><div class="flame"></div></div>
+    <div class="candle" onclick="blow(this)"><div class="flame"></div></div>
+  </div>
+
+  <div class="layer top"></div>
+  <div class="layer middle"></div>
+  <div class="layer bottom"></div>
+
+  <!-- Visible cut line -->
+  <div class="slice" id="slice"></div>
+</div>
+
+<div class="knife" id="knife" onclick="cutCake()">CLICK TO CUT</div>
+
+<div class="message" id="finalMessage">
+  Cake cut successfully.  
+  Make a wish and enjoy your day.
+</div>
+
+
+  <audio id="bgMusic" loop>
+    <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_c8c8a73467.mp3">
+  </audio>
+
+  <script>
+    let flames = 3;
+
+    function showSurprise() {
+      document.getElementById("surpriseText").style.display = "block";
+      document.getElementById("bgMusic").play();
+    }
+
+    function openSecret() {
+      document.getElementById("mainCard").style.display = "none";
+      document.getElementById("secretPage").style.display = "flex";
+    }
+
+    function blow(candle) {
+      const flame = candle.querySelector(".flame");
+      if (flame) {
+        flame.remove();
+        flames--;
+      }
+      if (flames === 0) {
+        document.getElementById("knife").style.display = "block";
+      }
+    }
+
+    function cutCake() {
+  const cake = document.getElementById("cake");
+  cake.classList.add("cut");
+
+  document.getElementById("knife").style.display = "none";
+  document.getElementById("finalMessage").style.display = "block";
+}
+
+  </script>
+
+</body>
+</html>
